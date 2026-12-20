@@ -1,0 +1,528 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+:root {
+  --page-bg: #f1f5f9;
+  --card-bg: #ffffff;
+  --text: #111827;
+  --muted: #64748b;
+  --border: #dce5ef;
+  --input-bg: #f1f5f9;
+  --purple: #5145e5;
+  --shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+}
+body {
+  min-height: 100vh;
+  padding: 18px 16px 40px;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background 0.2s, color 0.2s;
+}
+
+.container {
+  width: 100%;
+  max-width: 790px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.header h1 {
+  margin-bottom: 5px;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.date-text {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.theme-toggle {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  display: flex;
+  min-height: 92px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #e5ebf2;
+  border-radius: 16px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+}
+
+.stat-card strong {
+  font-size: 25px;
+}
+
+.stat-card span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.danger-text {
+  color: #dc2626;
+}
+
+.panel {
+  margin-bottom: 16px;
+  padding: 21px 20px;
+  border: 1px solid #e5ebf2;
+  border-radius: 16px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+}
+
+.panel h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.new-task-panel h2 {
+  margin-bottom: 18px;
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.field input,
+.field select,
+.task-tools input,
+.task-tools select,
+.api-controls select {
+  width: 100%;
+  min-width: 0;
+  height: 45px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  outline: none;
+  background: var(--input-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.field input:focus,
+.field select:focus,
+.task-tools input:focus,
+.task-tools select:focus,
+.api-controls select:focus {
+  border-color: var(--purple);
+}
+
+.full-field {
+  margin-bottom: 15px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.primary-button {
+  min-height: 46px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-button:hover {
+  background: #4338ca;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.small-add {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--input-bg);
+  color: var(--purple);
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 2px solid var(--border);
+  border-radius: 22px;
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.category-chip.active {
+  border-color: var(--purple);
+  background: #f0efff;
+  color: var(--purple);
+}
+
+.category-chip .chip-count {
+  color: var(--muted);
+}
+
+.category-chip .remove-category {
+  margin-left: 2px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.tasks-heading {
+  align-items: flex-start;
+}
+
+.task-tools {
+  display: flex;
+  gap: 8px;
+}
+
+.task-tools input {
+  width: 190px;
+}
+
+.task-tools select {
+  width: 145px;
+}
+
+.task-list {
+  display: grid;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 2px;
+  border-top: 1px solid var(--border);
+}
+
+.task-item input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--purple);
+}
+
+.task-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.task-title {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.task-item.done .task-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.task-meta .overdue {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.task-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.task-actions button {
+  width: 29px;
+  height: 29px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.empty-message {
+  padding: 20px 0 5px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+.api-name {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.api-panel h3 {
+  margin: 2px 0 10px;
+  font-size: 15px;
+}
+
+.api-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.api-controls select {
+  flex: 1;
+}
+
+.secondary-button {
+  min-width: 108px;
+  padding: 0 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondary-button:hover {
+  border-color: var(--purple);
+}
+
+.api-message {
+  margin-top: 12px;
+  color: #b45353;
+  font-size: 13px;
+}
+
+.api-message.success {
+  color: #15803d;
+}
+
+.holiday-list {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.holiday-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--input-bg);
+  font-size: 13px;
+}
+
+.holiday-row time {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Тёмная тема */
+body.dark {
+  --page-bg: #151827;
+  --card-bg: #202438;
+  --text: #edf0fa;
+  --muted: #a2aac0;
+  --border: #394158;
+  --input-bg: #292f45;
+  --shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+body.dark .category-chip.active {
+  background: #302c59;
+}
+
+@media (max-width: 650px) {
+  body {
+    padding: 15px 12px 30px;
+  }
+
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tasks-heading {
+    flex-direction: column;
+  }
+
+  .task-tools {
+    width: 100%;
+  }
+
+  .task-tools input {
+    flex: 1;
+    width: 50%;
+  }
+
+  .task-tools select {
+    width: 42%;
+  }
+
+  .panel {
+    padding: 18px 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .api-controls {
+    flex-direction: column;
+  }
+
+  .api-controls select,
+  .secondary-button {
+    width: 100%;
+    min-height: 43px;
+  }
+
+  .stat-card {
+    min-height: 82px;
+  }
+}
+
+
+.holiday-row {
+  align-items: center;
+}
+
+.holiday-info {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.holiday-info strong {
+  overflow-wrap: anywhere;
+}
+
+.holiday-country {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.holiday-add {
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.holiday-add:disabled {
+  background: #d1d5db;
+  color: #475569;
+  cursor: default;
+}
+
+
+/* Единое выравнивание карточек праздников */
+.holiday-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.holiday-row time {
+  display: block;
+  width: 150px;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .holiday-row {
+    grid-template-columns: minmax(0, 1fr) 125px;
+  }
+
+  .holiday-row time {
+    width: 125px;
+    text-align: center;
+  }
+
+  .holiday-add {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}

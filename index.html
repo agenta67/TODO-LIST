@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Менеджер задач</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>📝 Менеджер задач</h1>
+        <p id="currentDate" class="date-text"></p>
+      </div>
+      <button id="themeToggle" class="theme-toggle" aria-label="Сменить тему">🌙</button>
+    </header>
+    <section class="stats">
+      <article class="stat-card"><strong id="totalCount">0</strong><span>Всего</span></article>
+      <article class="stat-card"><strong id="activeCount">0</strong><span>Активные</span></article>
+      <article class="stat-card"><strong id="completedCount">0</strong><span>Выполнено</span></article>
+      <article class="stat-card"><strong id="overdueCount" class="danger-text">0</strong><span>Просрочено</span></article>
+    </section>
+    <section class="panel new-task-panel">
+      <h2>Новая задача</h2>
+      <form id="taskForm">
+        <label class="field full-field">Название
+          <input id="taskTitle" type="text" placeholder="Например: сдать курсовую" maxlength="100" required>
+        </label>
+        <div class="form-grid">
+          <label class="field">Категория
+            <select id="taskCategory"></select>
+          </label>
+          <label class="field">Дедлайн
+            <input id="taskDeadline" type="datetime-local">
+          </label>
+          <label class="field">Повторение
+            <select id="taskRepeat">
+              <option value="none">Не повторять</option>
+              <option value="daily">Каждый день</option>
+              <option value="weekly">Каждую неделю</option>
+            </select>
+          </label>
+        </div>
+        <button class="primary-button" type="submit">Добавить задачу</button>
+      </form>
+    </section>
+    <section class="panel categories-panel">
+      <div class="panel-heading">
+        <h2>Категории</h2>
+        <button id="addCategory" class="small-add" type="button">＋</button>
+      </div>
+      <div id="categoryChips" class="category-chips"></div>
+    </section>
+    <section class="panel tasks-panel">
+      <div class="panel-heading tasks-heading">
+        <h2>Список задач</h2>
+        <div class="task-tools">
+          <input id="searchInput" type="search" placeholder="Поиск задач...">
+          <select id="taskFilter">
+            <option value="all">Все задачи</option>
+            <option value="active">Активные</option>
+            <option value="completed">Выполненные</option>
+            <option value="overdue">Просроченные</option>
+          </select>
+        </div>
+      </div>
+      <div id="taskList" class="task-list"></div>
+      <p id="emptyMessage" class="empty-message">Пока нет задач. Добавьте первую задачу выше.</p>
+    </section>
+    <section class="panel api-panel">
+      <div class="panel-heading">
+        <h2>🌐 Данные из API</h2>
+        <span class="api-name">Nager.Date API</span>
+      </div>
+      <h3>Ближайшие праздники</h3>
+      <div class="api-controls">
+        <select id="countrySelect">
+          <option value="KG">Кыргызстан</option>
+          <option value="UZ">Узбекистан</option>
+          <option value="KZ">Казахстан</option>
+          <option value="TJ">Таджикистан</option>
+          <option value="TR">Турция</option>
+          <option value="RU">Россия</option>
+          <option value="US">США</option>
+          <option value="GB">Великобритания</option>
+          <option value="DE">Германия</option>
+          <option value="FR">Франция</option>
+          <option value="JP">Япония</option>
+          <option value="CN">Китай</option>
+        </select>
+        <button id="loadHolidays" class="secondary-button" type="button">Загрузить</button>
+      </div>
+      <p id="apiMessage" class="api-message">Выберите страну и нажмите «Загрузить».</p>
+      <div id="holidayList" class="holiday-list"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
